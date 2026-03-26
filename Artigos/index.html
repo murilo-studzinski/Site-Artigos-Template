@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pt-br" dir="ltr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Portal de Conhecimento</title>
+    <link rel="icon" href="assets/img/favicon.png" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600" rel="stylesheet">
+    <script src="assets/js/jquery.js"></script>
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <script src="assets/js/uikit.js"></script>
+    <script src="assets/js/uikit-icons.js"></script>
+    <script src="assets/js/main.js"></script>
+    <style>
+        .search-results {
+            position: absolute;
+            width: 100%;
+            max-height: 400px;
+            overflow-y: auto;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            z-index: 1000;
+            border-radius: 0 0 5px 5px;
+            display: none;
+        }
+
+        .search-result-item {
+            padding: 10px 15px;
+            border-bottom: 1px solid #f5f5f5;
+            cursor: pointer;
+            color: #333;
+        }
+
+        .search-result-item:hover {
+            background: #f8f8f8;
+        }
+
+        .search-result-category {
+            font-size: 0.8em;
+            color: #666;
+            margin-top: 3px;
+        }
+
+        .uk-search-default .uk-search-input:focus {
+            border-color: #1e87f0;
+        }
+
+        .uk-search-default .uk-search-input {
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="section-hero uk-background-blend-color-burn uk-background-top-center uk-background-cover uk-section-large1 cta"
+        style="background-image: url(assets/img/city.jpg)">
+        <nav class="uk-navbar-container uk-margin uk-navbar-transparent uk-light">
+            <div class="uk-container">
+                <div uk-navbar>
+                    <div class="uk-navbar-left">
+                        <a class="uk-navbar-item uk-logo uk-text-uppercase" href="index.html">
+                            <span class="uk-margin-small-right" uk-img=" assets/img/logo.png"></span>
+                        </a>
+                    </div>
+                    <div class="uk-navbar-right">
+                        <ul class="uk-navbar-nav uk-text-uppercase uk-visible@m uk-margin-medium-left">
+                            <li><a href="index.html">Início</a></li>
+                            <li>
+                                <a href="article.html">Artigos</a>
+                                <div class="uk-navbar-dropdown">
+                                    <ul class="uk-nav uk-navbar-dropdown-nav">
+                                        <li><a href="article.html">Artigo Completo</a></li>
+                                        <li><a href="article-narrow.html">Artigo Curto</a></li>
+                                    </ul>
+                                </div>
+                            </li>
+
+                            <li><a href="contact.html">Contato</a></li>
+                            <li><a href="components.html">Componentes</a></li>
+                        </ul>
+                        <a class="uk-navbar-toggle uk-hidden@m" href="#offcanvas" uk-navbar-toggle-icon uk-toggle></a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        <div class="uk-container hero">
+            <h1 class="uk-heading-primary uk-text-center uk-margin-large-top uk-light">Portal de Conhecimento</h1>
+            <p class="uk-text-lead uk-text-center uk-light">Encontre o que você procura de forma rápida e prática</p>
+            <div class="uk-flex uk-flex-center uk-position-relative">
+                <form class="uk-margin-medium-top uk-margin-xlarge-bottom uk-search uk-search-default uk-width-1-2@m">
+                    <a href="#" class="uk-search-icon-flip" uk-search-icon></a>
+                    <input id="autocomplete" class="uk-search-input uk-form-large" type="search" autocomplete="off"
+                        name="s" placeholder="O que você procura?">
+                    <div id="search-results" class="search-results"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- SEÇÃO DE BOTÕES EM PORTUGUÊS -->
+    <div class="uk-section">
+        <div class="uk-container">
+            <div class="uk-child-width-1-3@s uk-grid-match uk-grid-medium uk-text-center" uk-grid>
+                <div>
+                    <a href="category.html?tema=instalacao-rapida" class="box uk-border-rounded">
+                        <h3>Instalação Rápida</h3>
+                    </a>
+                </div>
+                <div>
+                    <a href="category.html?tema=painel-administracao" class="box uk-border-rounded">
+                        <h3>Painel de Administração</h3>
+                    </a>
+                </div>
+                <div>
+                    <a href="category.html?tema=opcoes-produto" class="box uk-border-rounded">
+                        <h3>Opções do Produto</h3>
+                    </a>
+                </div>
+                <div>
+                    <a href="category.html?tema=video-tutoriais" class="box uk-border-rounded">
+                        <h3>Vídeo Tutoriais</h3>
+                    </a>
+                </div>
+                <div>
+                    <a href="category.html?tema=personalizacao" class="box uk-border-rounded">
+                        <h3>Personalização</h3>
+                    </a>
+                </div>
+                <div>
+                    <a href="category.html?tema=metodos-envio" class="box uk-border-rounded">
+                        <h3>Métodos de Envio</h3>
+                    </a>
+                </div>
+                <div>
+                    <a href="category.html?tema=feedback-produto" class="box uk-border-rounded">
+                        <h3>Feedback do Produto</h3>
+                    </a>
+                </div>
+                <div>
+                    <a href="category.html?tema=faq" class="box uk-border-rounded">
+                        <h3>Perguntas Frequentes</h3>
+                    </a>
+                </div>
+                <div>
+                    <a href="category.html?tema=notas-versao" class="box uk-border-rounded">
+                        <h3>Notas da Versão</h3>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ARTIGOS -->
+    <div class="uk-section uk-padding-remove-top uk-padding-remove-bottom">
+        <div class="uk-container">
+            <hr>
+        </div>
+    </div>
+
+    <div class="uk-section">
+        <div class="uk-container">
+            <div class="uk-child-width-1-2@s text-dark" uk-grid>
+                <div>
+                    <h3>Artigos Populares</h3>
+                    <ul class="uk-list uk-list-large uk-list-divider link-icon-right">
+                        <li><a href="article.html">Base de Artigos Científicos</a></li>
+                        <li><a href="article1.html">Estudos sobre a China - Base Acadêmica</a></li>
+                        <li><a href="article2.html">União Europeia: História e Instituições</a></li>
+                        <li><a href="article3.html">IA na Medicina: Revolução Digital</a></li>
+                        <li><a href="article4.html">Energias Renováveis no Brasil</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Artigos Recentes</h3>
+                    <ul class="uk-list uk-list-large uk-list-divider link-icon-right">
+                        <li><a href="artigoBurnout.html">Burnout em profissionais de saúde</a></li>
+                        <li><a href="telessaude.html">Telessaúde no SUS</a></li>
+                        <li><a href="artigoNeurocirurgico.html">Modelos pedagógicos inovadores</a></li>
+                        <li><a href="abandonoVacinaHPV.html">Abandono da vacina contra HPV</a></li>
+                        <li><a href="artigoNeoliberalismo.html">Neoliberalismo na universidade</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA FINAL -->
+    <div class="uk-section uk-padding-remove section-cta uk-background-blend-lighten uk-background-center-center uk-background-cover uk-text-center"
+        style="background-image: url(assets/img/cafe.jpg)">
+        <div class="uk-background-muted1 uk-border-rounded1 uk-padding-large">
+            <h2>Não está achando o que procura?</h2>
+            <p class="uk-text-lead">Fale conosco!</p>
+            <p class="uk-margin-medium-top">
+                <a href="contact.html" class="uk-button uk-button-primary uk-button-large">Contatar suporte</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer id="footer" class="uk-section uk-margin-remove uk-section-xsmall uk-text-small uk-text-muted border-top">
+        <div class="uk-container">
+            <div class="uk-child-width-1-2@m uk-text-center" uk-grid>
+                <div class="uk-text-right@m">
+                    <a href="#" class="uk-icon-link uk-margin-small-right" uk-icon="icon: facebook"></a>
+                    <a href="#" class="uk-icon-link uk-margin-small-right" uk-icon="icon: google"></a>
+                    <a href="#" class="uk-icon-link uk-margin-small-right" uk-icon="icon: vimeo"></a>
+                    <a href="#" class="uk-icon-link uk-margin-small-right" uk-icon="icon: instagram"></a>
+                    <a href="#" class="uk-icon-link uk-margin-small-right" uk-icon="icon: twitter"></a>
+                    <a href="#" class="uk-icon-link uk-margin-small-right" uk-icon="icon: youtube"></a>
+                </div>
+                <div class="uk-flex-first@m uk-text-left@m">
+                    <p class="uk-text-small">Copyright 2025 • Brazba</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MOBILE MENU -->
+    <div id="offcanvas" uk-offcanvas="flip: true; overlay: true">
+        <div class="uk-offcanvas-bar">
+            <a class="uk-margin-small-bottom uk-logo uk-text-uppercase" href="index.html">
+                <span class="uk-margin-small-right" uk-icon="icon: lifesaver"></span> Knowledge
+            </a>
+            <ul class="uk-nav uk-nav-default uk-text-uppercase">
+                <li><a href="index.html">Início</a></li>
+                <li class="uk-parent">
+                    <a href="article.html">Artigo</a>
+                    <ul class="uk-nav-sub">
+                        <li><a href="article.html">Completo</a></li>
+                        <li><a href="article-narrow.html">Curto</a></li>
+                    </ul>
+                </li>
+                <li><a href="faq.html">FAQ</a></li>
+                <li><a href="contact.html">Contato</a></li>
+                <li><a href="components.html">Componentes</a></li>
+            </ul>
+            <a href="contact.html"
+                class="uk-button uk-button-small uk-button-default uk-width-1-1 uk-margin">Suporte</a>
+            <div class="uk-width-auto uk-text-center">
+                <a href="#" class="uk-icon-link uk-margin-small-right" uk-icon="icon: facebook"></a>
+                <a href="#" class="uk-icon-link uk-margin-small-right" uk-icon="icon: google"></a>
+                <a href="#" class="uk-icon-link uk-margin-small-right" uk-icon="icon: twitter"></a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Base de dados de artigos e categorias
+            const database = {
+                articles: [
+                    { title: "Base de Artigos Científicos", url: "article.html", category: "Artigos Populares" },
+                    { title: "Estudos sobre a China - Base Acadêmica", url: "article1.html", category: "Artigos Populares" },
+                    { title: "União Europeia: História e Instituições", url: "article2.html", category: "Artigos Populares" },
+                    { title: "IA na Medicina: Revolução Digital", url: "article3.html", category: "Artigos Populares" },
+                    { title: "Energias Renováveis no Brasil", url: "article4.html", category: "Artigos Populares" },
+                    { title: "Burnout em profissionais de saúde", url: "artigoBurnout.html", category: "Artigos Recentes" },
+                    { title: "Telessaúde no SUS", url: "telessaude.html", category: "Artigos Recentes" },
+                    { title: "Modelos pedagógicos inovadores", url: "artigoNeurocirurgico.html", category: "Artigos Recentes" },
+                    { title: "Abandono da vacina contra HPV", url: "abandonoVacinaHPV.html", category: "Artigos Recentes" },
+                    { title: "Neoliberalismo na universidade", url: "artigoNeoliberalismo.html", category: "Artigos Recentes" }
+                ],
+                categories: [
+                    { title: "Instalação Rápida", url: "category.html?tema=instalacao-rapida", category: "Categorias" },
+                    { title: "Painel de Administração", url: "category.html?tema=painel-administracao", category: "Categorias" },
+                    { title: "Opções do Produto", url: "category.html?tema=opcoes-produto", category: "Categorias" },
+                    { title: "Vídeo Tutoriais", url: "category.html?tema=video-tutoriais", category: "Categorias" },
+                    { title: "Personalização", url: "category.html?tema=personalizacao", category: "Categorias" },
+                    { title: "Métodos de Envio", url: "category.html?tema=metodos-envio", category: "Categorias" },
+                    { title: "Feedback do Produto", url: "category.html?tema=feedback-produto", category: "Categorias" },
+                    { title: "Perguntas Frequentes", url: "category.html?tema=faq", category: "Categorias" },
+                    { title: "Notas da Versão", url: "category.html?tema=notas-versao", category: "Categorias" }
+                ]
+            };
+
+            const searchInput = document.getElementById('autocomplete');
+            const searchResults = document.getElementById('search-results');
+            const searchForm = document.querySelector('.uk-search');
+
+            // Função para mostrar resultados
+            function showResults(results) {
+                if (results.length === 0) {
+                    searchResults.innerHTML = '<div class="search-result-item">Nenhum resultado encontrado</div>';
+                    searchResults.style.display = 'block';
+                    return;
+                }
+
+                searchResults.innerHTML = '';
+                results.forEach(item => {
+                    const div = document.createElement('div');
+                    div.className = 'search-result-item';
+                    div.innerHTML = `
+                    <div>${item.title}</div>
+                    <div class="search-result-category">${item.category}</div>
+                `;
+                    div.addEventListener('click', () => {
+                        window.location.href = item.url;
+                    });
+                    div.setAttribute('data-url', item.url);
+                    searchResults.appendChild(div);
+                });
+                searchResults.style.display = 'block';
+            }
+
+            // Função para buscar
+            function search(query) {
+                query = query.toLowerCase().trim();
+                if (query.length < 2) {
+                    searchResults.style.display = 'none';
+                    return;
+                }
+
+                const allItems = [...database.articles, ...database.categories];
+                const results = allItems.filter(item =>
+                    item.title.toLowerCase().includes(query) ||
+                    (item.category && item.category.toLowerCase().includes(query))
+                );
+
+                showResults(results);
+            }
+
+            // Event listeners
+            searchInput.addEventListener('input', (e) => {
+                search(e.target.value);
+            });
+
+            searchInput.addEventListener('focus', () => {
+                if (searchResults.innerHTML !== '') {
+                    searchResults.style.display = 'block';
+                }
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!searchForm.contains(e.target)) {
+                    searchResults.style.display = 'none';
+                }
+            });
+
+            searchForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (searchResults.children.length === 1) {
+                    window.location.href = searchResults.children[0].getAttribute('data-url');
+                }
+            });
+
+            // Permitir navegação com teclado
+            searchInput.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    const items = searchResults.querySelectorAll('.search-result-item');
+                    if (items.length === 0) return;
+
+                    let currentIndex = -1;
+                    items.forEach((item, index) => {
+                        if (item.classList.contains('uk-active')) {
+                            item.classList.remove('uk-active');
+                            currentIndex = index;
+                        }
+                    });
+
+                    if (e.key === 'ArrowDown') {
+                        currentIndex = (currentIndex + 1) % items.length;
+                    } else {
+                        currentIndex = (currentIndex - 1 + items.length) % items.length;
+                    }
+
+                    items[currentIndex].classList.add('uk-active');
+                    items[currentIndex].scrollIntoView({ block: 'nearest' });
+                } else if (e.key === 'Enter') {
+                    e.preventDefault();
+                    const activeItem = searchResults.querySelector('.search-result-item.uk-active');
+                    if (activeItem) {
+                        window.location.href = activeItem.getAttribute('data-url');
+                    } else if (searchResults.children.length > 0) {
+                        window.location.href = searchResults.children[0].getAttribute('data-url');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

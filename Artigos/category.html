@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-br" dir="ltr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Categorias</title>
+    <link rel="icon" href="assets/img/favicon.png" type="image/x-icon" />
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <script src="assets/js/uikit.js"></script>
+    <script src="assets/js/uikit-icons.js"></script>
+    <script src="assets/js/jquery.js"></script>
+    <script src="assets/js/main.js"></script>
+    <style>
+        #conteudo-categoria img {
+            max-width: 180px;
+            display: block;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgb(0 0 0 / 0.1);
+        }
+
+        #conteudo-categoria p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #333;
+        }
+    </style>
+</head>
+
+<body>
+    <nav
+        class="uk-navbar-container uk-margin uk-navbar-transparent uk-background-primary uk-light uk-margin-remove-bottom">
+        <div class="uk-container">
+            <div uk-navbar>
+                <div class="uk-navbar-left">
+                    <a class="uk-navbar-item uk-logo uk-text-uppercase" href="index.html"><span
+                            class="uk-margin-small-right" uk-icon="icon: lifesaver"></span> Brazba</a>
+                </div>
+                <div class="uk-navbar-right">
+                    <ul class="uk-navbar-nav uk-text-uppercase uk-visible@m uk-margin-medium-left">
+                        <li><a href="index.html">Início</a></li>
+                        <li>
+                            <a href="article.html">Artigos</a>
+                            <div class="uk-navbar-dropdown">
+                                <ul class="uk-nav uk-navbar-dropdown-nav">
+                                    <li><a href="article.html">Artigo Completo</a></li>
+                                    <li><a href="article-narrow.html">Artigo Curto</a></li>
+                                </ul>
+                            </div>
+                        </li>
+
+                        <li><a href="contact.html">Contato</a></li>
+                        <li><a href="components.html">Componentes</a></li>
+                    </ul>
+                    <a class="uk-navbar-toggle uk-hidden@m" href="#offcanvas" uk-navbar-toggle-icon uk-toggle></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="uk-section section-sub-nav uk-padding-remove">
+        <div class="uk-container">
+            <div uk-grid>
+                <div class="uk-width-2-3@m">
+                    <ul class="uk-breadcrumb uk-visible@m">
+                        <li><a href="index.html">Início</a></li>
+                        <li><span>Categorias</span></li>
+                    </ul>
+                </div>
+                <div class="uk-width-1-3@m">
+                    <div class="uk-margin">
+                        <form class="uk-search uk-search-default">
+                            <a href="" class="uk-search-icon-flip" uk-search-icon></a>
+                            <input id="autocomplete" class="uk-search-input" type="search" autocomplete="off"
+                                placeholder="Buscar" />
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="border-top"></div>
+        </div>
+    </div>
+
+    <div class="uk-section uk-section-small uk-padding-remove-bottom section-content">
+        <div class="uk-container">
+            <div class="uk-grid-medium" uk-grid>
+                <div class="uk-width-3-4@m uk-flex-last@m">
+                    <h1 id="titulo-categoria">Categorias</h1>
+                    <p class="uk-text-lead uk-margin-medium-bottom">Procure o que gostaria de saber de forma rápida e
+                        prática</p>
+                    <div id="conteudo-categoria"></div>
+                </div>
+                <div class="uk-width-1-4@m text-dark sidebar">
+                    <h3>Categorias</h3>
+                    <ul class="uk-list uk-list-large uk-margin-medium-bottom">
+                        <li><a href="category.html?tema=instalacao-rapida">Instalação Rápida</a></li>
+                        <li><a href="category.html?tema=painel-administracao">Painel de Administração</a></li>
+                        <li><a href="category.html?tema=opcoes-produto">Opções do Produto</a></li>
+                        <li><a href="category.html?tema=video-tutoriais">Vídeo Tutoriais</a></li>
+                        <li><a href="category.html?tema=personalizacao">Personalização</a></li>
+                        <li><a href="category.html?tema=metodos-envio">Métodos de Envio</a></li>
+                        <li><a href="category.html?tema=feedback-produto">Feedback do Produto</a></li>
+                        <li><a href="category.html?tema=faq">FAQ</a></li>
+                        <li><a href="category.html?tema=notas-versao">Notas da Versão</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer id="footer" class="uk-section uk-margin-large-top uk-section-xsmall uk-text-small uk-text-muted border-top">
+        <div class="uk-container">
+            <div class="uk-child-width-1-2@m uk-text-center" uk-grid>
+                <div class="uk-text-right@m">
+                    <a href="#" class="uk-icon-link uk-margin-small-right" uk-icon="icon: facebook"></a>
+                    <a href="#" class="uk-icon-link uk-margin-small-right" uk-icon="icon: google"></a>
+                    <a href="#" class="uk-icon-link uk-margin-small-right" uk-icon="icon: vimeo"></a>
+                    <a href="#" class="uk-icon-link uk-margin-small-right" uk-icon="icon: instagram"></a>
+                    <a href="#" class="uk-icon-link uk-margin-small-right" uk-icon="icon: twitter"></a>
+                    <a href="#" class="uk-icon-link uk-margin-small-right" uk-icon="icon: youtube"></a>
+                </div>
+                <div class="uk-flex-first@m uk-text-left@m">
+                    <p class="uk-text-small">Copyright 2025 • Brazba</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="offcanvas" uk-offcanvas="flip: true; overlay: true">
+        <div class="uk-offcanvas-bar">
+            <a class="uk-margin-small-bottom uk-logo uk-text-uppercase" href="index.html"><span
+                    class="uk-margin-small-right" uk-icon="icon: lifesaver"></span> Brazba</a>
+            <ul class="uk-nav uk-nav-default uk-text-uppercase">
+                <li><a href="index.html">Início</a></li>
+                <li class="uk-parent">
+                    <a href="article.html">Artigos</a>
+                    <ul class="uk-nav-sub">
+                        <li><a href="article.html">Completo</a></li>
+                        <li><a href="article-narrow.html">Curto</a></li>
+                    </ul>
+                </li>
+                <li><a href="faq.html">FAQ</a></li>
+                <li><a href="contact.html">Contato</a></li>
+                <li><a href="components.html">Componentes</a></li>
+            </ul>
+            <a href="contact.html"
+                class="uk-button uk-button-small uk-button-default uk-width-1-1 uk-margin">Suporte</a>
+            <div class="uk-width-auto uk-text-center">
+                <a href="#" class="uk-icon-link uk-margin-small-right" uk-icon="icon: facebook"></a>
+                <a href="#" class="uk-icon-link uk-margin-small-right" uk-icon="icon: google"></a>
+                <a href="#" class="uk-icon-link uk-margin-small-right" uk-icon="icon: twitter"></a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const temas = {
+            'instalacao-rapida': {
+                titulo: 'Instalação Rápida',
+                descricao: `A seção "Instalação Rápida" explica como realizar a configuração inicial do sistema de forma prática e eficiente, garantindo que você possa começar a usar o produto rapidamente sem complicações técnicas. Ideal para quem deseja colocar tudo para funcionar sem perder tempo.`,
+                imagem: 'https://cdn-icons-png.flaticon.com/512/1006/1006553.png'
+            },
+            'painel-administracao': {
+                titulo: 'Painel de Administração',
+                descricao: `O "Painel de Administração" é onde você gerencia as principais funções do sistema, como controle de usuários, configurações de acesso, monitoramento de atividades e personalização de parâmetros para manter seu ambiente organizado e seguro.`,
+                imagem: 'https://cdn-icons-png.flaticon.com/512/1828/1828817.png'
+            },
+            'opcoes-produto': {
+                titulo: 'Opções do Produto',
+                descricao: `Nesta seção, você encontra todas as alternativas para personalizar e configurar seus produtos, permitindo oferecer diferentes variantes, atributos e combinações para atender às necessidades específicas dos seus clientes.`,
+                imagem: 'https://cdn-icons-png.flaticon.com/512/564/564619.png'
+            },
+            'video-tutoriais': {
+                titulo: 'Vídeo Tutoriais',
+                descricao: `Aqui você tem acesso a vídeos explicativos que mostram passo a passo como utilizar as funcionalidades do sistema, facilitando o aprendizado e a resolução de dúvidas por meio de conteúdo visual e didático.`,
+                imagem: 'https://cdn-icons-png.flaticon.com/512/1384/1384060.png'
+            },
+            'personalizacao': {
+                titulo: 'Personalização',
+                descricao: `A área de "Personalização" oferece ferramentas para ajustar o visual e o comportamento do sistema, incluindo temas, cores, layouts e outros elementos que ajudam a criar uma experiência única para seus usuários.`,
+                imagem: 'https://cdn-icons-png.flaticon.com/512/1087/1087819.png'
+            },
+            'metodos-envio': {
+                titulo: 'Métodos de Envio',
+                descricao: `Nesta categoria, você aprende sobre as diferentes formas de envio de produtos disponíveis, desde opções tradicionais até integrações com transportadoras, além de informações sobre prazos, custos e logística.`,
+                imagem: 'https://cdn-icons-png.flaticon.com/512/1046/1046784.png'
+            },
+            'feedback-produto': {
+                titulo: 'Feedback do Produto',
+                descricao: `Aqui são apresentadas formas de coletar, analisar e utilizar o feedback dos clientes, o que é fundamental para melhorar continuamente o produto e garantir a satisfação do público.`,
+                imagem: 'https://cdn-icons-png.flaticon.com/512/633/633759.png'
+            },
+            'faq': {
+                titulo: 'FAQ',
+                descricao: `A seção "FAQ" traz respostas para as dúvidas mais frequentes dos usuários, ajudando a resolver problemas comuns rapidamente e tornando o suporte mais eficiente.`,
+                imagem: 'https://cdn-icons-png.flaticon.com/512/1828/1828970.png'
+            },
+            'notas-versao': {
+                titulo: 'Notas da Versão',
+                descricao: `Confira aqui as últimas atualizações do sistema, incluindo novas funcionalidades, melhorias e correções de bugs para manter seu ambiente sempre atualizado e seguro.`,
+                imagem: 'https://cdn-icons-png.flaticon.com/512/1250/1250615.png'
+            }
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        const tema = params.get("tema");
+        const conteudo = temas[tema];
+
+        if (conteudo) {
+            document.getElementById("titulo-categoria").innerText = conteudo.titulo;
+            document.getElementById("conteudo-categoria").innerHTML = `
+                <img src="${conteudo.imagem}" alt="${conteudo.titulo}" />
+                <p>${conteudo.descricao}</p>
+            `;
+        } else {
+            document.getElementById("conteudo-categoria").innerHTML = `<p>Categoria não encontrada.</p>`;
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="pt-br" dir="ltr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Base de Artigos Científicos</title>
+    <link rel="icon" href="assets/img/favicon.png" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <script src="assets/js/uikit.js"></script>
+    <script src="assets/js/uikit-icons.js"></script>
+    <script src="assets/js/jquery.js"></script>
+    <script src="assets/js/main.js"></script>
+</head>
+
+<body>
+
+    <nav
+        class="uk-navbar-container uk-margin uk-navbar-transparent uk-background-primary uk-light uk-margin-remove-bottom">
+        <div class="uk-container">
+            <div uk-navbar>
+                <div class="uk-navbar-left">
+                    <a class="uk-navbar-item uk-logo uk-text-uppercase" href="index.html"><span
+                            class="uk-margin-small-right" uk-icon="icon: database"></span> Artigos Científicos</a>
+                </div>
+                <div class="uk-navbar-right">
+                    <ul class="uk-navbar-nav uk-text-uppercase uk-visible@m uk-margin-medium-left">
+                        <li><a href="index.html">Início</a></li>
+                        <li>
+                            <a href="article.html">Artigos</a>
+                            <div class="uk-navbar-dropdown">
+                                <ul class="uk-nav uk-navbar-dropdown-nav">
+                                    <li><a href="article.html">Todos Artigos</a></li>
+                                    <li><a href="article-narrow.html">Por Área</a></li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li><a href="contact.html">Contato</a></li>
+                        <li><a href="components.html">Recursos</a></li>
+                    </ul>
+                    <a class="uk-navbar-toggle uk-hidden@m" href="#offcanvas" uk-navbar-toggle-icon uk-toggle></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="uk-section section-sub-nav uk-padding-remove">
+        <div class="uk-container">
+            <div uk-grid>
+                <div class="uk-width-2-3@m">
+                    <ul class="uk-breadcrumb uk-visible@m">
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="category.html">Ciências da Computação</a></li>
+                        <li><span>Inteligência Artificial</span></li>
+                    </ul>
+                </div>
+                <div class="uk-width-1-3@m">
+                    <div class="uk-margin">
+                        <form class="uk-search uk-search-default">
+                            <a href="" class="uk-search-icon-flip" uk-search-icon></a>
+                            <input id="autocomplete" class="uk-search-input" type="search" autocomplete="off"
+                                placeholder="Buscar artigos...">
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="border-top"></div>
+        </div>
+    </div>
+
+    <div class="uk-section uk-section-small uk-padding-remove-bottom section-content">
+        <div class="uk-container uk-position-relative">
+            <div uk-grid>
+                <div class="uk-width-3-4@m">
+                    <article class="uk-article">
+                        <header>
+                            <h1 class="uk-article-title uk-margin-bottom">Avanços Recentes em Aprendizado Profundo para
+                                Processamento de Linguagem Natural</h1>
+                            <div class="author-box uk-card">
+                                <div class="uk-card-header uk-padding-remove">
+                                    <div class="uk-grid-small uk-flex-middle  uk-position-relative" uk-grid>
+                                        <div class="uk-width-auto">
+                                            <img class="uk-border-circle" width="40" height="40"
+                                                src="assets/img/researcher.jpg">
+                                        </div>
+                                        <div class="uk-width-expand">
+                                            <h5 class="uk-card-title">Dr. Carlos Silva et al.</h5>
+                                            <p class="uk-article-meta uk-margin-remove-top">Publicado: 15/03/2024 -
+                                                Revista: Nature AI</p>
+                                        </div>
+                                        <a href="#"
+                                            class="uk-button uk-button-outline-primary uk-button-small uk-visible@m">Seguir
+                                            Autor</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </header>
+                        <div class="entry-content uk-margin-medium-top">
+                            <p class="uk-text-lead">Este artigo apresenta uma revisão sistemática dos avanços mais
+                                significativos em modelos de linguagem de grande escala e seu impacto nas aplicações de
+                                PLN.</p>
+
+                            <h2 id="introducao">Introdução</h2>
+                            <p>O campo de Processamento de Linguagem Natural (PLN) tem testemunhado avanços
+                                revolucionários nos últimos anos, impulsionados pelo desenvolvimento de arquiteturas de
+                                aprendizado profundo cada vez mais sofisticadas.</p>
+
+                            <h2 id="metodologia">Metodologia</h2>
+                            <p>Realizamos uma revisão sistemática da literatura publicada entre 2020-2024, analisando
+                                127 artigos indexados nas principais bases acadêmicas.</p>
+
+                            <h3>Critérios de Seleção</h3>
+                            <ul class="uk-list uk-list-bullet">
+                                <li>Artigos publicados em conferências de classe A</li>
+                                <li>Estudos com validação experimental</li>
+                                <li>Trabalhos com código aberto disponível</li>
+                            </ul>
+
+                            <h2 id="resultados">Principais Resultados</h2>
+                            <div class="uk-grid-small uk-child-width-1-2@s" uk-grid>
+                                <div>
+                                    <div class="uk-card uk-card-default uk-card-body">
+                                        <h4>Modelos Analisados</h4>
+                                        <ul class="uk-list uk-list-bullet">
+                                            <li>Transformers (BERT, GPT-4)</li>
+                                            <li>Arquiteturas Sparse</li>
+                                            <li>Modelos Multimodais</li>
+                                            <li>Aprendizado por Reforço</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="uk-card uk-card-default uk-card-body">
+                                        <h4>Métricas de Desempenho</h4>
+                                        <ul class="uk-list uk-list-bullet">
+                                            <li>Acurácia em benchmarks padrão</li>
+                                            <li>Eficiência computacional</li>
+                                            <li>Capacidade de generalização</li>
+                                            <li>Viés e justiça algorítmica</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3>Tabela Comparativa</h3>
+                            <table class="uk-table uk-table-divider uk-table-responsive">
+                                <thead>
+                                    <tr>
+                                        <th>Modelo</th>
+                                        <th>GLUE Score</th>
+                                        <th>Parâmetros</th>
+                                        <th>Hardware</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>BERT-Large</td>
+                                        <td>80.5</td>
+                                        <td>340M</td>
+                                        <td>16 TPUs</td>
+                                    </tr>
+                                    <tr>
+                                        <td>GPT-4</td>
+                                        <td>89.2</td>
+                                        <td>1.7T</td>
+                                        <td>Cluster GPU</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <h2 id="discussao">Discussão</h2>
+                            <div class="uk-alert-primary" uk-alert>
+                                <p>Nossos resultados indicam que os modelos atuais apresentam desafios significativos em
+                                    termos de eficiência energética e viés algorítmico.</p>
+                            </div>
+
+                            <h3>Limitações</h3>
+                            <ol class="uk-list uk-list-large uk-list-divider">
+                                <li>Falta de padronização nos benchmarks</li>
+                                <li>Dificuldade de reprodução dos resultados</li>
+                                <li>Custo computacional proibitivo</li>
+                            </ol>
+
+                            <h2 id="conclusao">Conclusão</h2>
+                            <p>Este estudo demonstra a necessidade de desenvolver abordagens mais eficientes e
+                                acessíveis, sem comprometer o desempenho.</p>
+
+                            <div class="uk-margin-medium-top">
+                                <h3>Referências</h3>
+                                <ol class="uk-list uk-list-divider">
+                                    <li>Vaswani et al. (2017) Attention Is All You Need</li>
+                                    <li>Brown et al. (2020) Language Models are Few-Shot Learners</li>
+                                    <li>Devlin et al. (2019) BERT: Pre-training of Deep Bidirectional Transformers</li>
+                                </ol>
+                            </div>
+
+                            <div
+                                class="article-votes uk-text-center uk-margin-medium-top uk-padding uk-padding-remove-horizontal border-bottom border-top">
+                                <h3>Este artigo foi útil para sua pesquisa?</h3>
+                                <a href="#" class="vote uk-button uk-button-outline-primary"><span
+                                        class="uk-margin-small-right" uk-icon="icon: check; ratio: 0.8"></span>Sim</a>
+                                <a href="#" class="vote uk-button uk-button-outline-primary uk-margin-small-left"><span
+                                        class="uk-margin-small-right uk-inline"
+                                        uk-icon="icon: close; ratio: 0.8"></span>Não</a>
+                                <p class="vote-thanks uk-margin-remove">Obrigado pelo seu feedback acadêmico!</p>
+                            </div>
+
+                            <div class="uk-child-width-1-2@s text-dark article-related uk-margin-medium-top" uk-grid>
+                                <div>
+                                    <h3>Artigos Relacionados</h3>
+                                    <ul class="uk-list uk-list-large">
+                                        <li><a href="#">Ética em Modelos de Linguagem de Grande Escala</a></li>
+                                        <li><a href="#">Otimização de Transformers para Dispositivos Móveis</a></li>
+                                        <li><a href="#">Avaliação Quantitativa de Viés em PLN</a></li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h3>Recursos Acadêmicos</h3>
+                                    <ul class="uk-list uk-list-large">
+                                        <li><a href="#">Dataset utilizado neste estudo</a></li>
+                                        <li><a href="#">Código de implementação</a></li>
+                                        <li><a href="#">Slides da apresentação</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="uk-margin-medium-top border-top padding-top">
+                                <h3 class="uk-margin-medium-bottom">Citações (23)</h3>
+                                <ul class="uk-comment-list">
+                                    <li>
+                                        <article class="uk-comment uk-visible-toggle">
+                                            <header class="uk-comment-header uk-position-relative">
+                                                <div class="uk-grid-medium uk-flex-middle" uk-grid>
+                                                    <div class="uk-width-auto">
+                                                        <img class="uk-comment-avatar uk-border-circle"
+                                                            src="assets/img/researcher2.jpg" width="50" height="50"
+                                                            alt="">
+                                                    </div>
+                                                    <div class="uk-width-expand">
+                                                        <h4 class="uk-comment-title uk-margin-remove"><a
+                                                                class="uk-link-reset" href="#">Dra. Ana Oliveira</a>
+                                                        </h4>
+                                                        <p class="uk-comment-meta uk-margin-remove-top"><a
+                                                                class="uk-link-reset" href="#">Journal of AI Research,
+                                                                2024</a></p>
+                                                    </div>
+                                                </div>
+                                            </header>
+                                            <div class="uk-comment-body">
+                                                <p>"Este estudo fornece uma base empírica crucial para nossa pesquisa
+                                                    sobre eficiência energética em modelos de linguagem."</p>
+                                            </div>
+                                        </article>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <div class="uk-width-1-4@m">
+                    <div uk-sticky="offset: 100"
+                        class="scrollspy uk-sticky uk-active uk-card uk-card-small uk-card-body uk-padding-remove-top uk-visible@m">
+                        <h3 class="uk-card-title">Sumário</h3>
+                        <ul class="uk-nav uk-nav-default" uk-scrollspy-nav="closest: li; scroll: true; offset: 30">
+                            <li><a href="#introducao">Introdução</a></li>
+                            <li><a href="#metodologia">Metodologia</a></li>
+                            <li><a href="#resultados">Resultados</a></li>
+                            <li><a href="#discussao">Discussão</a></li>
+                            <li><a href="#conclusao">Conclusão</a></li>
+                        </ul>
+                        <div class="uk-margin-top">
+                            <h4>Detalhes do Artigo</h4>
+                            <ul class="uk-list uk-list-divider">
+                                <li><strong>DOI:</strong> 10.1016/j.artint.2024.104567</li>
+                                <li><strong>Palavras-chave:</strong> PLN, Transformers, Aprendizado Profundo</li>
+                                <li><strong>Citações:</strong> 23</li>
+                            </ul>
+                            <a href="#" class="uk-button uk-button-primary uk-width-1-1 uk-margin-small-top">PDF
+                                Completo</a>
+                            <a href="#" class="uk-button uk-button-default uk-width-1-1"> </a>
+                            <script>
+                                document.addEventListener('DOMContentLoaded', function () {
+                                    // Base de dados de artigos e categorias
+                                    const database = {
+                                        articles: [
+                                            { title: "Base de Artigos Científicos", url: "article.html", category: "Artigos" },
+                                            { title: "Estudos sobre a China - Base Acadêmica", url: "article1.html", category: "Artigos" },
+                                            { title: "União Europeia: História e Instituições", url: "article2.html", category: "Artigos" },
+                                            { title: "IA na Medicina: Revolução Digital", url: "article3.html", category: "Artigos" },
+                                            { title: "Energias Renováveis no Brasil", url: "article4.html", category: "Artigos" },
+                                            { title: "Burnout em profissionais de saúde", url: "artigoBurnout.html", category: "Artigos Recentes" },
+                                            { title: "Telessaúde no SUS", url: "telessaude.html", category: "Artigos Recentes" },
+                                            { title: "Modelos pedagógicos inovadores", url: "artigoNeurocirurgico.html", category: "Artigos Recentes" },
+                                            { title: "Abandono da vacina contra HPV", url: "abandonoVacinaHPV.html", category: "Artigos Recentes" },
+                                            { title: "Neoliberalismo na universidade", url: "artigoNeoliberalismo.html", category: "Artigos Recentes" }
+                                        ],
+                                        categories: [
+                                            { title: "Instalação Rápida", url: "category.html?tema=instalacao-rapida", category: "Categorias" },
+                                            { title: "Painel de Administração", url: "category.html?tema=painel-administracao", category: "Categorias" },
+                                            { title: "Opções do Produto", url: "category.html?tema=opcoes-produto", category: "Categorias" },
+                                            { title: "Vídeo Tutoriais", url: "category.html?tema=video-tutoriais", category: "Categorias" },
+                                            { title: "Personalização", url: "category.html?tema=personalizacao", category: "Categorias" },
+                                            { title: "Métodos de Envio", url: "category.html?tema=metodos-envio", category: "Categorias" },
+                                            { title: "Feedback do Produto", url: "category.html?tema=feedback-produto", category: "Categorias" },
+                                            { title: "Perguntas Frequentes", url: "category.html?tema=faq", category: "Categorias" },
+                                            { title: "Notas da Versão", url: "category.html?tema=notas-versao", category: "Categorias" }
+                                        ]
+                                    };
+
+                                    const searchInput = document.getElementById('autocomplete');
+                                    const searchResults = document.getElementById('search-results');
+                                    const searchForm = document.querySelector('.uk-search');
+
+                                    // Função para mostrar resultados
+                                    function showResults(results) {
+                                        if (results.length === 0) {
+                                            searchResults.innerHTML = '<div class="search-result-item">Nenhum resultado encontrado</div>';
+                                            searchResults.style.display = 'block';
+                                            return;
+                                        }
+
+                                        searchResults.innerHTML = '';
+                                        results.forEach(item => {
+                                            const div = document.createElement('div');
+                                            div.className = 'search-result-item';
+                                            div.innerHTML = `
+                    <div>${item.title}</div>
+                    <div class="search-result-category">${item.category}</div>
+                `;
+                                            div.addEventListener('click', () => {
+                                                window.location.href = item.url;
+                                            });
+                                            searchResults.appendChild(div);
+                                        });
+                                        searchResults.style.display = 'block';
+                                    }
+
+                                    // Função para buscar
+                                    function search(query) {
+                                        query = query.toLowerCase().trim();
+                                        if (query.length < 2) {
+                                            searchResults.style.display = 'none';
+                                            return;
+                                        }
+
+                                        const allItems = [...database.articles, ...database.categories];
+                                        const results = allItems.filter(item =>
+                                            item.title.toLowerCase().includes(query) ||
+                                            (item.category && item.category.toLowerCase().includes(query))
+                                        );
+
+                                        showResults(results);
+                                    }
+
+                                    // Event listeners
+                                    searchInput.addEventListener('input', (e) => {
+                                        search(e.target.value);
+                                    });
+
+                                    searchInput.addEventListener('focus', () => {
+                                        if (searchResults.innerHTML !== '') {
+                                            searchResults.style.display = 'block';
+                                        }
+                                    });
+
+                                    document.addEventListener('click', (e) => {
+                                        if (!searchForm.contains(e.target)) {
+                                            searchResults.style.display = 'none';
+                                        }
+                                    });
+
+                                    searchForm.addEventListener('submit', (e) => {
+                                        e.preventDefault();
+                                        if (searchResults.children.length === 1) {
+                                            window.location.href = searchResults.children[0].getAttribute('data-url');
+                                        }
+                                    });
+
+                                    // Permitir navegação com teclado
+                                    searchInput.addEventListener('keydown', (e) => {
+                                        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                                            e.preventDefault();
+                                            const items = searchResults.querySelectorAll('.search-result-item');
+                                            if (items.length === 0) return;
+
+                                            let currentIndex = -1;
+                                            items.forEach((item, index) => {
+                                                if (item.classList.contains('uk-active')) {
+                                                    item.classList.remove('uk-active');
+                                                    currentIndex = index;
+                                                }
+                                            });
+
+                                            if (e.key === 'ArrowDown') {
+                                                currentIndex = (currentIndex + 1) % items.length;
+                                            } else {
+                                                currentIndex = (currentIndex - 1 + items.length) % items.length;
+                                            }
+
+                                            items[currentIndex].classList.add('uk-active');
+                                            items[currentIndex].scrollIntoView({ block: 'nearest' });
+                                        } else if (e.key === 'Enter') {
+                                            e.preventDefault();
+                                            const activeItem = searchResults.querySelector('.search-result-item.uk-active');
+                                            if (activeItem) {
+                                                window.location.href = activeItem.getAttribute('data-url');
+                                            } else if (searchResults.children.length > 0) {
+                                                window.location.href = searchResults.children[0].getAttribute('data-url');
+                                            }
+                                        }
+                                    });
+                                });
+                            </script>
+</body>
+
+</html>

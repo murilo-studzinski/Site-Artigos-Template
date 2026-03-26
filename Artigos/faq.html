@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-br" dir="ltr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Base de Artigos Científicos</title>
+    <link rel="icon" href="assets/img/favicon.png" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <script src="assets/js/uikit.js"></script>
+    <script src="assets/js/uikit-icons.js"></script>
+    <script src="assets/js/jquery.js"></script>
+    <script src="assets/js/main.js"></script>
+    <style>
+        .search-results {
+            position: absolute;
+            width: 100%;
+            max-height: 400px;
+            overflow-y: auto;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            z-index: 1000;
+            border-radius: 0 0 5px 5px;
+            display: none;
+            color: #333;
+        }
+
+        .search-result-item {
+            padding: 10px 15px;
+            border-bottom: 1px solid #f5f5f5;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .search-result-item:hover {
+            background-color: #f0f7ff;
+        }
+
+        .search-result-category {
+            font-size: 0.8em;
+            color: #666;
+            margin-top: 3px;
+        }
+
+        .uk-search-default .uk-search-input:focus {
+            border-color: #1e87f0;
+            box-shadow: 0 0 0 2px rgba(30, 135, 240, 0.2);
+        }
+
+        .uk-search-input {
+            padding-right: 40px;
+        }
+
+        .uk-active {
+            background-color: #e1f0ff !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav
+        class="uk-navbar-container uk-margin uk-navbar-transparent uk-background-primary uk-light uk-margin-remove-bottom">
+        <div class="uk-container">
+            <div uk-navbar>
+                <div class="uk-navbar-left">
+                    <a class="uk-navbar-item uk-logo uk-text-uppercase" href="index.html">
+                        <span class="uk-margin-small-right" uk-icon="icon: database"></span> Base Acadêmica
+                    </a>
+                </div>
+                <div class="uk-navbar-right">
+                    <ul class="uk-navbar-nav uk-text-uppercase uk-visible@m uk-margin-medium-left">
+                        <li><a href="index.html">Início</a></li>
+                        <li>
+                            <a href="article.html">Artigos</a>
+                            <div class="uk-navbar-dropdown">
+                                <ul class="uk-nav uk-navbar-dropdown-nav">
+                                    <li><a href="article.html">Todos Artigos</a></li>
+                                    <li><a href="article-narrow.html">Por Área</a></li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="contact.html">Contato</a></li>
+                        <li><a href="components.html">Recursos</a></li>
+                    </ul>
+                    <a class="uk-navbar-toggle uk-hidden@m" href="#offcanvas" uk-navbar-toggle-icon uk-toggle></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="uk-section section-sub-nav uk-padding-remove">
+        <div class="uk-container">
+            <div uk-grid>
+                <div class="uk-width-2-3@m">
+                    <ul class="uk-breadcrumb uk-visible@m">
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="category.html">Ciências da Computação</a></li>
+                        <li><span>Inteligência Artificial</span></li>
+                    </ul>
+                </div>
+                <div class="uk-width-1-3@m">
+                    <div class="uk-margin uk-position-relative">
+                        <form class="uk-search uk-search-default">
+                            <span class="uk-search-icon-flip" uk-search-icon></span>
+                            <input id="autocomplete" class="uk-search-input" type="search" autocomplete="off"
+                                placeholder="Buscar artigos..." aria-label="Buscar artigos científicos">
+                            <div id="search-results" class="search-results"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="border-top"></div>
+        </div>
+    </div>
+
+    <!-- Conteúdo principal da página -->
+    <div class="uk-section">
+        <div class="uk-container">
+            <h1>Explorar Base de Conhecimento Científico</h1>
+            <p class="uk-text-lead">Encontre os mais recentes artigos científicos em diversas áreas do conhecimento</p>
+
+            <!-- Seção de conteúdo seria inserida aqui -->
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Base de dados completa de artigos científicos
+            const database = {
+                articles: [
+                    {
+                        title: "Avanços em Deep Learning para Processamento de Linguagem Natural",
+                        url: "artigo-pln.html",
+                        category: "Inteligência Artificial",
+                        authors: "Silva et al.",
+                        year: 2023
+                    },
+                    {
+                        title: "Blockchain e Seu Impacto na Segurança de Dados Médicos",
+                        url: "artigo-blockchain.html",
+                        category: "Segurança da Informação",
+                        authors: "Oliveira, M. e Souza, R.",
+                        year: 2022
+                    },
+                    {
+                        title: "Modelos Preditivos para Diagnóstico Precoce de Câncer de Mama",
+                        url: "artigo-cancer.html",
+                        category: "Saúde Digital",
+                        authors: "Santos et al.",
+                        year: 2023
+                    },
+                    {
+                        title: "Sistemas de Recomendação Baseados em Grafos de Conhecimento",
+                        url: "artigo-recomendacao.html",
+                        category: "Ciência de Dados",
+                        authors: "Pereira, A. e Costa, F.",
+                        year: 2021
+                    },
+                    {
+                        title: "Realidade Virtual na Reabilitação de Pacientes com AVC",
+                        url: "artigo-vr.html",
+                        category: "Tecnologias Assistivas",
+                        authors: "Rodrigues et al.",
+                        year: 2022
+                    },
+                    {
+                        title: "Análise de Sentimentos em Redes Sociais Durante Crises de Saúde Pública",
+                        url: "artigo-sentimentos.html",
+                        category: "Processamento de Linguagem Natural",
+                        authors: "Almeida, C. e Ferreira, L.",
+                        year: 2020
+                    },
+                    {
+                        title: "Otimização de Redes Neurais para Dispositivos IoT",
+                        url: "artigo-iot.html",
+                        category: "Internet das Coisas",
+                        authors: "Gomes et al.",
+                        year: 2023
+                    }
+                ],
+                categories: [
+                    { title: "Inteligência Artificial", url: "categoria-ia.html", category: "Áreas de Pesquisa" },
+                    { title: "Ciência de Dados", url: "categoria-dados.html", category: "Áreas de Pesquisa" },
+                    { title: "Bioinformática", url: "categoria-bioinfo.html", category: "Áreas de Pesquisa" },
+                    { title: "Computação Quântica", url: "categoria-quantica.html", category: "Áreas de Pesquisa" },
+                    { title: "Artigos Recentes (2023-2024)", url: "recentes.html", category: "Filtros" },
+                    { title: "Artigos Mais Citados", url: "citados.html", category: "Filtros" },
+                    { title: "Artigos com Dados Abertos", url: "dados-abertos.html", category: "Filtros" }
+                ],
+                authors: [
+                    { title: "Prof. Carlos Silva (USP)", url: "autor-silva.html", category: "Autores" },
+                    { title: "Dra. Ana Oliveira (UNICAMP)", url: "autor-oliveira.html", category: "Autores" },
+                    { title: "Dr. Marcos Santos (UFMG)", url: "autor-santos.html", category: "Autores" }
+                ]
+            };
+
+            const searchInput = document.getElementById('autocomplete');
+            const searchResults = document.getElementById('search-results');
+            const searchForm = document.querySelector('.uk-search');
+
+            // Função para formatar resultados
+            function formatResult(item) {
+                let details = '';
+                if (item.authors) details += `<div class="search-result-detail">Autores: ${item.authors}</div>`;
+                if (item.year) details += `<div class="search-result-detail">Ano: ${item.year}</div>`;
+
+                return `
+                <div class="search-result-title">${item.title}</div>
+                <div class="search-result-category">${item.category}</div>
+                ${details}
+            `;
+            }
+
+            // Mostrar resultados da busca
+            function showResults(results) {
+                if (results.length === 0) {
+                    searchResults.innerHTML = `
+                    <div class="search-result-item">
+                        <div class="search-result-title">Nenhum resultado encontrado</div>
+                        <div class="search-result-category">Tente outros termos de busca</div>
+                    </div>
+                `;
+                    searchResults.style.display = 'block';
+                    return;
+                }
+
+                searchResults.innerHTML = '';
+                results.slice(0, 8).forEach(item => {
+                    const div = document.createElement('div');
+                    div.className = 'search-result-item';
+                    div.innerHTML = formatResult(item);
+                    div.addEventListener('click', () => {
+                        window.location.href = item.url;
+                    });
+                    div.setAttribute('data-url', item.url);
+                    searchResults.appendChild(div);
+                });
+
+                // Adicionar link para busca completa se houver muitos resultados
+                if (results.length > 8) {
+                    const more = document.createElement('div');
+                    more.className = 'search-result-more';
+                    more.innerHTML = `<div class="uk-text-center uk-padding-small">+ ${results.length - 8} resultados adicionais</div>`;
+                    more.addEventListener('click', () => {
+                        window.location.href = `busca.html?q=${encodeURIComponent(searchInput.value)}`;
+                    });
+                    searchResults.appendChild(more);
+                }
+
+                searchResults.style.display = 'block';
+            }
+
+            // Função de busca inteligente
+            function smartSearch(query) {
+                query = query.toLowerCase().trim();
+                if (query.length < 2) {
+                    searchResults.style.display = 'none';
+                    return [];
+                }
+
+                // Pesquisar em todos os bancos de dados
+                const allItems = [
+                    ...database.articles,
+                    ...database.categories,
+                    ...database.authors
+                ];
+
+                // Primeiro verifica correspondências exatas no título
+                const exactMatches = allItems.filter(item =>
+                    item.title.toLowerCase() === query
+                );
+
+                // Depois verifica se o termo está contido no título
+                const titleMatches = allItems.filter(item =>
+                    item.title.toLowerCase().includes(query) &&
+                    !exactMatches.includes(item)
+                );
+
+                // Depois verifica correspondência em autores
+                const authorMatches = database.articles.filter(item =>
+                    item.authors && item.authors.toLowerCase().includes(query)
+                );
+
+                // Depois verifica correspondência em categorias
+                const categoryMatches = allItems.filter(item =>
+                    item.category.toLowerCase().includes(query) &&
+                    !titleMatches.includes(item) &&
+                    !exactMatches.includes(item)
+                );
+
+                // Combina todos os resultados com prioridade para correspondências exatas
+                return [...exactMatches, ...titleMatches, ...authorMatches, ...categoryMatches];
+            }
+
+            // Event listeners
+            searchInput.addEventListener('input', (e) => {
+                const results = smartSearch(e.target.value);
+                showResults(results);
+            });
+
+            searchInput.addEventListener('focus', () => {
+                if (searchResults.innerHTML !== '') {
+                    searchResults.style.display = 'block';
+                }
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!searchForm.contains(e.target)) {
+                    searchResults.style.display = 'none';
+                }
+            });
+
+            searchForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const query = searchInput.value.trim();
+                if (query.length > 0) {
+                    window.location.href = `busca.html?q=${encodeURIComponent(query)}`;
+                }
+            });
+
+            // Navegação por teclado melhorada
+            searchInput.addEventListener('keydown', (e) => {
+                const items = searchResults.querySelectorAll('.search-result-item:not(.search-result-more)');
+
+                if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    const current = document.querySelector('.search-result-item.uk-active');
+                    let next = current ? current.nextElementSibling : items[0];
+
+                    if (current) current.classList.remove('uk-active');
+                    if (next) {
+                        next.classList.add('uk-active');
+                        next.scrollIntoView({ block: 'nearest' });
+                    }
+                }
+                else if (e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    const current = document.querySelector('.search-result-item.uk-active');
+                    let prev = current ? current.previousElementSibling : items[items.length - 1];
+
+                    if (current) current.classList.remove('uk-active');
+                    if (prev) {
+                        prev.classList.add('uk-active');
+                        prev.scrollIntoView({ block: 'nearest' });
+                    }
+                }
+                else if (e.key === 'Enter') {
+                    e.preventDefault();
+                    const active = document.querySelector('.search-result-item.uk-active');
+                    if (active) {
+                        window.location.href = active.getAttribute('data-url');
+                    } else if (items.length > 0) {
+                        window.location.href = items[0].getAttribute('data-url');
+                    } else {
+                        searchForm.dispatchEvent(new Event('submit'));
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
